@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e8e8df">
+<meta name="theme-color" content="#151c1b">
 
 <title>Fidel Castro | Software Engineer</title>
 <meta name="description" content="Fidel Castro — Software Engineering graduate working across software development, automation, data and technology.">
@@ -706,6 +706,86 @@ footer a {
     transition-duration: .01ms !important;
   }
 }
+
+/* PERSONAL PORTFOLIO — dark, readable redesign */
+:root {
+  --background: #151c1b;
+  --paper: #25312e;
+  --paper-dark: #303f3a;
+  --sage: #a9c6b3;
+  --sage-dark: #bedcc8;
+  --tomato: #f0bd9e;
+  --text: #f4f5ee;
+  --muted: #d1dcd3;
+  --line: #52655c;
+  --white: #ffffff;
+  --radius: 30px;
+}
+body { background: var(--background); color: var(--text); }
+nav { background: rgba(21,28,27,.97); border-color: var(--line); }
+.nav-links a { color: #e0e9e1; }
+.nav-links a:hover, .project-link:hover, .contact-details a:hover { color: #ffe0c8; }
+.eyebrow, .project-number, .experience-date { color: var(--tomato); }
+h1 span { color: #bedcc8; }
+.btn { color: #f6f8f1; border-color: #9eb5a4; }
+.btn.primary { color: #15221a; background: #bedcc8; border-color: #bedcc8; }
+.btn.primary:hover { background: #d7eddd; }
+a:focus-visible { outline: 3px solid #f0bd9e; outline-offset: 4px; }
+.profile-frame { background: #34453e; border-color: #52655c; border-radius: 46% 46% 32px 32px; }
+.profile-frame.photo-missing::after { content: 'Add your photo as profile.jpg'; position: absolute; inset: 0; display: grid; place-items: center; padding: 35px; color: #edf3ed; text-align: center; }
+.photo-caption { background: #bedcc8; color: #16261c; border-radius: 22px; }
+.fact, .skill-card, .project-card, .experience-card { background: #25312e; border-color: #52655c; border-radius: 30px; }
+.fact strong, .project-link, .contact-details a, footer a { color: #c8e8d1; }
+.tag { background: #364a3f; color: #f1f8ef; border-color: #718a78; }
+.project-card:nth-child(3n) { background: #303c35; }
+.experience-card:nth-child(even) { background: #303c35; }
+.education-card { background: #344a3d; color: #fff; border: 1px solid #708777; border-radius: 32px; transform: none; }
+.education-card p { color: #edf5ec; }
+.contact-box { background: #293a33; border-color: #627b6b; border-radius: 36px; }
+.contact-box::after { background: rgba(190,220,200,.10); pointer-events: none; }
+.contact-box > * { position: relative; z-index: 1; }
+
+/* Asymmetry comes from varying card widths rather than overlap. */
+.skills-grid, .project-grid { grid-template-columns: repeat(12, minmax(0,1fr)); gap: 18px; align-items: stretch; }
+.skill-card, .skill-card:nth-child(4) { grid-column: span 4; min-height: 0; transform: none; }
+.skill-card:nth-child(1), .skill-card:nth-child(5) { grid-column: span 5; }
+.skill-card:nth-child(2), .skill-card:nth-child(6) { grid-column: span 3; }
+.skill-card:nth-child(2), .skill-card:nth-child(5), .project-card:nth-child(3n + 2) { transform: none; }
+.skill-card:hover, .skill-card:nth-child(2):hover, .skill-card:nth-child(5):hover,
+.project-card:hover, .project-card:nth-child(3n + 2):hover { transform: translateY(-4px); }
+.project-card { grid-column: span 5; min-height: 250px; }
+.project-card:nth-child(4n + 1), .project-card:nth-child(4n + 4) { grid-column: span 7; }
+.experience-card { border-radius: 28px; }
+@media (max-width: 850px) {
+  .skills-grid, .project-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .skill-card, .skill-card:nth-child(n), .project-card, .project-card:nth-child(n) { grid-column: span 1; }
+}
+@media (max-width: 600px) {
+  .skills-grid, .project-grid { grid-template-columns: minmax(0,1fr); }
+  .skill-card, .skill-card:nth-child(n), .project-card, .project-card:nth-child(n) { grid-column: auto; }
+  .photo-caption { right: -8px; }
+  h1 { font-size: clamp(36px, 10vw, 45px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* Keep the facts and experience rows aligned and prevent overlap. */
+.fact:nth-child(2) { transform: none; }
+.experience-card:nth-child(even) { margin-left: 0; }
+.project-unavailable {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 20px;
+  color: #d1dcd3;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid #718a78;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
 </style>
 </head>
 
@@ -753,7 +833,7 @@ footer a {
         <a class="btn primary" href="#projects">Explore my work</a>
         <a class="btn" href="https://github.com/Astrozinger"
            target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
-        <a class="btn" href="mailto:fidelcastro9625@gmail.com">Contact me</a>
+        <a class="btn" href="/cdn-cgi/l/email-protection#284e414c4d444b495b5c5a47111e1a1d684f45494144064b4745">Contact me</a>
       </div>
     </div>
 
@@ -937,9 +1017,7 @@ footer a {
           <span class="tag">MT5</span>
           <span class="tag">Backtesting</span>
         </div>
-        <a class="project-link"
-           href="https://github.com/Astrozinger/AURUM_XAUUSD"
-           target="_blank" rel="noopener noreferrer">Explore project ↗</a>
+        <span class="project-unavailable">Repository not publicly available</span>
       </article>
 
       <article class="project-card">
@@ -954,9 +1032,7 @@ footer a {
           <span class="tag">MT5</span>
           <span class="tag">Modular design</span>
         </div>
-        <a class="project-link"
-           href="https://github.com/Astrozinger/AEGIS_TRADE"
-           target="_blank" rel="noopener noreferrer">Explore project ↗</a>
+        <span class="project-unavailable">Repository not publicly available</span>
       </article>
 
       <article class="project-card">
@@ -970,9 +1046,7 @@ footer a {
           <span class="tag">Python</span>
           <span class="tag">Market Analysis</span>
         </div>
-        <a class="project-link"
-           href="https://github.com/Astrozinger"
-           target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
+        <span class="project-unavailable">Repository not publicly available</span>
       </article>
 
       <article class="project-card">
@@ -987,9 +1061,7 @@ footer a {
           <span class="tag">Python</span>
           <span class="tag">REST API</span>
         </div>
-        <a class="project-link"
-           href="https://github.com/Astrozinger"
-           target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
+        <span class="project-unavailable">Repository not publicly available</span>
       </article>
 
       <article class="project-card">
@@ -1003,9 +1075,7 @@ footer a {
           <span class="tag">Software Development</span>
           <span class="tag">GitHub</span>
         </div>
-        <a class="project-link"
-           href="https://github.com/Astrozinger/School-Attendance"
-           target="_blank" rel="noopener noreferrer">Explore project ↗</a>
+        <span class="project-unavailable">Repository not publicly available</span>
       </article>
 
       <article class="project-card">
@@ -1019,9 +1089,7 @@ footer a {
           <span class="tag">CircuitMaker</span>
           <span class="tag">Digital Logic</span>
         </div>
-        <a class="project-link"
-           href="https://github.com/Astrozinger"
-           target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
+        <span class="project-unavailable">Repository not publicly available</span>
       </article>
 
     </div>
@@ -1163,8 +1231,7 @@ footer a {
       </p>
 
       <div class="buttons">
-        <a class="btn primary"
-           href="mailto:fidelcastro9625@gmail.com">
+        <a class="btn primary" href="/cdn-cgi/l/email-protection#24424d40414847455750564b1d121611644349454d480a474b49">
           Send me an email
         </a>
 
@@ -1176,8 +1243,8 @@ footer a {
       </div>
 
       <div class="contact-details">
-        <a href="mailto:fidelcastro9625@gmail.com">
-          fidelcastro9625@gmail.com
+        <a href="/cdn-cgi/l/email-protection#99fff0fdfcf5faf8eaedebf6a0afabacd9fef4f8f0f5b7faf6f4">
+          <span class="__cf_email__" data-cfemail="cfa9a6abaaa3acaebcbbbda0f6f9fdfa8fa8a2aea6a3e1aca0a2">[email&#160;protected]</span>
         </a>
 
         <a href="tel:+254746461413">
@@ -1203,7 +1270,7 @@ footer a {
 
 </main>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 async function loadGitHubProjects() {
   const grid = document.getElementById("github-grid");
   const status = document.getElementById("github-status");
@@ -1300,5 +1367,6 @@ async function loadGitHubProjects() {
 loadGitHubProjects();
 </script>
 
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c776bc9bce021f',t:'MTc5NzY5NDM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c776bc9bce021f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
