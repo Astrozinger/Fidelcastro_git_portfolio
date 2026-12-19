@@ -833,7 +833,7 @@ a:focus-visible { outline: 3px solid #f0bd9e; outline-offset: 4px; }
         <a class="btn primary" href="#projects">Explore my work</a>
         <a class="btn" href="https://github.com/Astrozinger"
            target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
-        <a class="btn" href="/cdn-cgi/l/email-protection#284e414c4d444b495b5c5a47111e1a1d684f45494144064b4745">Contact me</a>
+        <a class="btn" href="#contact" data-email-link>Contact me</a>
       </div>
     </div>
 
@@ -1231,7 +1231,8 @@ a:focus-visible { outline: 3px solid #f0bd9e; outline-offset: 4px; }
       </p>
 
       <div class="buttons">
-        <a class="btn primary" href="/cdn-cgi/l/email-protection#24424d40414847455750564b1d121611644349454d480a474b49">
+        <a class="btn primary"
+           href="#contact" data-email-link>
           Send me an email
         </a>
 
@@ -1243,8 +1244,8 @@ a:focus-visible { outline: 3px solid #f0bd9e; outline-offset: 4px; }
       </div>
 
       <div class="contact-details">
-        <a href="/cdn-cgi/l/email-protection#99fff0fdfcf5faf8eaedebf6a0afabacd9fef4f8f0f5b7faf6f4">
-          <span class="__cf_email__" data-cfemail="cfa9a6abaaa3acaebcbbbda0f6f9fdfa8fa8a2aea6a3e1aca0a2">[email&#160;protected]</span>
+        <a href="#contact" data-email-link>
+          <span class="__cf_email__" data-cfemail="9cfaf5f8f9f0fffdefe8eef3a5aaaea9dcfbf1fdf5f0b2fff3f1">[email&#160;protected]</span>
         </a>
 
         <a href="tel:+254746461413">
@@ -1271,6 +1272,13 @@ a:focus-visible { outline: 3px solid #f0bd9e; outline-offset: 4px; }
 </main>
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Build email links in the browser to prevent email-protection services
+// from rewriting them into broken /cdn-cgi/ links on GitHub Pages.
+const emailAddress = ['fidelcastro9625', 'gmail.com'].join('@');
+document.querySelectorAll('[data-email-link]').forEach(link => {
+  link.href = 'mailto:' + emailAddress;
+});
+
 async function loadGitHubProjects() {
   const grid = document.getElementById("github-grid");
   const status = document.getElementById("github-status");
@@ -1367,6 +1375,6 @@ async function loadGitHubProjects() {
 loadGitHubProjects();
 </script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c776bc9bce021f',t:'MTc5NzY5NDM4Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c776bc9bce021f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c78fd2b89bb0f0',t:'MTc5NzY5NTQxNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c78fd2b89bb0f0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
