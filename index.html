@@ -2,1602 +2,1302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Fidel Castro — Software Engineer working across software development, data, automation and technology.">
-  <meta name="author" content="Fidel Castro">
-  <meta name="theme-color" content="#788d7d">
-
-  <title>Fidel Castro | Software Engineer</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --sage: #788d7d;
-      --sage-dark: #344b3b;
-      --sage-light: #dce5da;
-      --off-white: #f3f1e8;
-      --white: #fbfaf5;
-      --tomato: #df6255;
-      --tomato-dark: #bd4c42;
-      --ink: #26342b;
-      --muted: #667269;
-      --line: rgba(38, 52, 43, .16);
-
-      --max-width: 1160px;
-      --mono: "DM Mono", monospace;
-      --sans: "DM Sans", sans-serif;
-      --heading: "Manrope", sans-serif;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      font-family: var(--sans);
-      color: var(--ink);
-      background: var(--sage);
-      overflow-x: hidden;
-      line-height: 1.65;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    ::selection {
-      background: var(--tomato);
-      color: white;
-    }
-
-    /* BACKGROUND */
-
-    .background-art {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      overflow: hidden;
-
-      background:
-        radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.20), transparent 36%),
-        radial-gradient(ellipse at 90% 65%, rgba(35,55,40,.18), transparent 40%),
-        linear-gradient(135deg, #738978, #8a9b8b 52%, #718675);
-    }
-
-    .background-art::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .13;
-
-      background-image:
-        linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
-
-      background-size: 55px 55px;
-
-      mask-image: linear-gradient(
-        to bottom,
-        black,
-        transparent 85%
-      );
-    }
-
-    .background-art::after {
-      content: "";
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: 50%;
-      top: 8%;
-      right: -300px;
-      box-shadow:
-        0 0 0 70px rgba(255,255,255,.025),
-        0 0 0 140px rgba(255,255,255,.025);
-    }
-
-    .container {
-      width: min(var(--max-width), calc(100% - 48px));
-      margin: auto;
-    }
-
-    .mono {
-      font-family: var(--mono);
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-
-      background: rgba(43, 62, 48, .94);
-      backdrop-filter: blur(18px);
-
-      border-bottom: 1px solid rgba(255,255,255,.13);
-    }
-
-    .nav-inner {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .brand {
-      color: var(--off-white);
-      font-family: var(--heading);
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -.6px;
-    }
-
-    .brand span {
-      color: var(--tomato);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #dfe6dc;
-      font-size: 12px;
-      font-family: var(--mono);
-      transition: color .2s;
-    }
-
-    .nav-links a:hover {
-      color: #f18a7e;
-    }
-
-    .nav-contact {
-      padding: 10px 17px;
-      background: var(--tomato);
-      color: white !important;
-      border-radius: 3px;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      color: white;
-      border: 0;
-      font-size: 25px;
-      cursor: pointer;
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 110px 0 105px;
-      min-height: 680px;
-
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.4fr .8fr;
-      gap: 75px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      font-family: var(--mono);
-      color: var(--tomato-dark);
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 23px;
-    }
-
-    .hero h1 {
-      font-family: var(--heading);
-      font-size: clamp(48px, 7vw, 83px);
-      line-height: 1.04;
-      letter-spacing: -5px;
-      color: var(--ink);
-      font-weight: 800;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 span {
-      color: var(--tomato);
-    }
-
-    .hero-description {
-      max-width: 610px;
-      color: #435247;
-      font-size: 16px;
-      line-height: 1.9;
-      margin-bottom: 32px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 9px;
-
-      padding: 13px 21px;
-      border: 1px solid rgba(255,255,255,.4);
-      border-radius: 3px;
-
-      background: var(--sage-dark);
-      color: white;
-
-      font-size: 13px;
-      font-weight: 600;
-      transition: .25s;
-    }
-
-    .btn:hover {
-      background: #263d2e;
-      transform: translateY(-2px);
-    }
-
-    .btn.primary {
-      background: var(--tomato);
-      border-color: var(--tomato);
-    }
-
-    .btn.primary:hover {
-      background: var(--tomato-dark);
-    }
-
-    /* WORKSPACE PANEL */
-
-    .workspace {
-      position: relative;
-      padding: 27px;
-      background: var(--off-white);
-      border: 1px solid rgba(255,255,255,.65);
-      box-shadow: 18px 22px 0 rgba(45,64,49,.12);
-    }
-
-    .workspace::before {
-      content: "";
-      position: absolute;
-      top: -10px;
-      left: 18px;
-      width: 55px;
-      height: 4px;
-      background: var(--tomato);
-    }
-
-    .workspace-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 23px;
-    }
-
-    .workspace-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 1px;
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--mono);
-      font-size: 10px;
-      color: #4d7556;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      background: #5c9a67;
-      border-radius: 50%;
-    }
-
-    .workspace h3 {
-      font-family: var(--heading);
-      font-size: 21px;
-      margin-bottom: 7px;
-    }
-
-    .workspace-description {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    .code-window {
-      background: #263a2d;
-      color: #e6ebdf;
-      padding: 20px;
-      font-family: var(--mono);
-      font-size: 11px;
-      line-height: 2;
-      overflow: hidden;
-    }
-
-    .code-comment {
-      color: #8ca58d;
-    }
-
-    .code-key {
-      color: #e88d7f;
-    }
-
-    .code-value {
-      color: #d9dca8;
-    }
-
-    .workspace-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 20px;
-      font-size: 10px;
-      font-family: var(--mono);
-      color: var(--muted);
-    }
-
-    /* GENERAL SECTIONS */
-
-    section.content-section {
-      padding: 100px 0;
-      border-top: 1px solid rgba(38,52,43,.16);
-    }
-
-    .section-heading {
-      margin-bottom: 45px;
-    }
-
-    .section-index {
-      display: block;
-      color: var(--tomato-dark);
-      font-family: var(--mono);
-      font-size: 11px;
-      margin-bottom: 12px;
-      letter-spacing: 1px;
-    }
-
-    .section-heading h2 {
-      font-family: var(--heading);
-      font-size: clamp(30px, 4vw, 43px);
-      letter-spacing: -1.5px;
-      line-height: 1.2;
-      color: var(--ink);
-    }
-
-    .section-heading p {
-      max-width: 650px;
-      margin-top: 12px;
-      color: #526157;
-      font-size: 14px;
-    }
-
-    /* ABOUT */
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 75px;
-    }
-
-    .about-text {
-      font-size: 15px;
-      color: #46554a;
-      line-height: 2;
-    }
-
-    .about-text p + p {
-      margin-top: 18px;
-    }
-
-    .facts {
-      display: grid;
-      gap: 12px;
-    }
-
-    .fact {
-      padding: 19px 21px;
-      background: var(--off-white);
-      border: 1px solid rgba(255,255,255,.6);
-    }
-
-    .fact span {
-      display: block;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    .fact strong {
-      font-family: var(--heading);
-      font-size: 15px;
-    }
-
-    /* SKILLS */
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-    }
-
-    .skill-card {
-      background: var(--off-white);
-      padding: 25px;
-      border: 1px solid rgba(255,255,255,.55);
-      min-height: 185px;
-      transition: .2s;
-    }
-
-    .skill-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--tomato);
-    }
-
-    .skill-number {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--tomato-dark);
-      margin-bottom: 20px;
-    }
-
-    .skill-card h3 {
-      font-family: var(--heading);
-      font-size: 17px;
-      margin-bottom: 10px;
-    }
-
-    .skill-card p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.9;
-    }
-
-    /* PROJECTS */
-
-    .project-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 25px;
-    }
-
-    .project-count {
-      font-family: var(--mono);
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 17px;
-    }
-
-    .project-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-height: 255px;
-
-      padding: 27px;
-      background: var(--off-white);
-      border: 1px solid rgba(255,255,255,.65);
-      transition: transform .25s, border-color .25s, box-shadow .25s;
-    }
-
-    .project-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--tomato);
-      box-shadow: 0 15px 30px rgba(38,52,43,.12);
-    }
-
-    .project-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-
-    .project-type {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--tomato-dark);
-      text-transform: uppercase;
-      letter-spacing: .7px;
-    }
-
-    .project-symbol {
-      font-size: 20px;
-      color: var(--sage-dark);
-    }
-
-    .project-card h3 {
-      font-family: var(--heading);
-      font-size: 20px;
-      margin-bottom: 10px;
-      overflow-wrap: anywhere;
-    }
-
-    .project-card p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-      margin-bottom: 22px;
-    }
-
-    .project-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 5px 9px;
-      background: #e3e8df;
-      border: 1px solid #d5ded3;
-      color: #45584a;
-      border-radius: 2px;
-      font-family: var(--mono);
-      font-size: 9px;
-    }
-
-    .project-link {
-      display: inline-block;
-      margin-top: 19px;
-      color: var(--tomato-dark);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-    }
-
-    .private-label {
-      color: #8a5745;
-      background: #f0e5dc;
-      border-color: #e6d2c5;
-    }
-
-    .loading-message {
-      padding: 25px;
-      color: #425448;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    /* EXPERIENCE */
-
-    .experience-list {
-      border-left: 1px solid rgba(38,52,43,.25);
-      margin-left: 8px;
-    }
-
-    .experience-item {
-      position: relative;
-      padding: 0 0 37px 30px;
-    }
-
-    .experience-item::before {
-      content: "";
-      position: absolute;
-      left: -5px;
-      top: 8px;
-      width: 9px;
-      height: 9px;
-      background: var(--tomato);
-      border-radius: 50%;
-    }
-
-    .experience-date {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--tomato-dark);
-      margin-bottom: 8px;
-    }
-
-    .experience-item h3 {
-      font-family: var(--heading);
-      font-size: 19px;
-      margin-bottom: 4px;
-    }
-
-    .experience-company {
-      color: #4f6656;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .experience-item p {
-      color: var(--muted);
-      font-size: 13px;
-      max-width: 700px;
-    }
-
-    /* EDUCATION */
-
-    .education-card {
-      background: var(--off-white);
-      padding: 30px;
-      border-left: 4px solid var(--tomato);
-    }
-
-    .education-card .date {
-      color: var(--tomato-dark);
-      font-family: var(--mono);
-      font-size: 11px;
-      margin-bottom: 12px;
-    }
-
-    .education-card h3 {
-      font-family: var(--heading);
-      font-size: 22px;
-      margin-bottom: 7px;
-    }
-
-    .education-card p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    /* CONTACT */
-
-    .contact-panel {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: center;
-
-      background: var(--off-white);
-      padding: 45px;
-      border: 1px solid rgba(255,255,255,.65);
-    }
-
-    .contact-panel h2 {
-      font-family: var(--heading);
-      font-size: 36px;
-      line-height: 1.2;
-      letter-spacing: -1px;
-      margin-bottom: 15px;
-    }
-
-    .contact-panel p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .contact-details {
-      display: grid;
-      gap: 17px;
-    }
-
-    .contact-row {
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 13px;
-    }
-
-    .contact-row span {
-      display: block;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 10px;
-      margin-bottom: 4px;
-    }
-
-    .contact-row a {
-      color: var(--tomato-dark);
-      font-size: 14px;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
-
-    /* FOOTER */
-
-    footer {
-      padding: 27px 0;
-      color: var(--off-white);
-      background: #344b3b;
-      border-top: 1px solid rgba(255,255,255,.15);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-      font-size: 10px;
-    }
-
-    footer a {
-      color: #ffd0c8;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 850px) {
-      .hero-grid,
-      .about-grid,
-      .contact-panel {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-grid {
-        gap: 55px;
-      }
-
-      .workspace {
-        max-width: 540px;
-      }
-
-      .skills-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .nav-links {
-        gap: 15px;
-      }
-    }
-
-    @media (max-width: 650px) {
-      .container {
-        width: min(100% - 32px, var(--max-width));
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-
-        background: #344b3b;
-        padding: 12px 24px 20px;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        display: block;
-        padding: 13px 0;
-      }
-
-      .nav-contact {
-        text-align: center;
-        margin-top: 10px;
-      }
-
-      .hero {
-        padding: 75px 0;
-      }
-
-      .hero h1 {
-        font-size: 53px;
-        letter-spacing: -3px;
-      }
-
-      section.content-section {
-        padding: 75px 0;
-      }
-
-      .skills-grid,
-      .project-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .contact-panel {
-        padding: 27px;
-      }
-
-      .contact-panel h2 {
-        font-size: 30px;
-      }
-
-      .project-card {
-        min-height: 230px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e8e8df">
+
+<title>Fidel Castro | Software Engineer</title>
+<meta name="description" content="Fidel Castro — Software Engineering graduate working across software development, automation, data and technology.">
+
+<style>
+:root {
+  --background: #e8e8df;
+  --paper: #f4f3ec;
+  --paper-dark: #dedfd5;
+  --sage: #68786b;
+  --sage-dark: #435447;
+  --tomato: #a95746;
+  --text: #202820;
+  --muted: #505b52;
+  --line: #d0d2c7;
+  --white: #faf9f4;
+  --radius: 24px;
+  --max-width: 1160px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.wrap {
+  width: min(var(--max-width), calc(100% - 48px));
+  margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(232, 232, 223, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: 15px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--tomato);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--tomato);
+}
+
+/* INTRODUCTION */
+
+.hero {
+  min-height: 610px;
+  padding: 90px 0 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, .75fr);
+  align-items: center;
+  gap: 70px;
+}
+
+.eyebrow {
+  color: var(--tomato);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 760px;
+  margin: 20px 0;
+  font-size: clamp(43px, 6.5vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3.5px;
+  font-weight: 800;
+}
+
+h1 span {
+  color: var(--sage-dark);
+}
+
+.hero-description {
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 21px;
+  border: 1px solid #aeb5a9;
+  border-radius: 30px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--sage-dark);
+}
+
+.btn.primary {
+  color: var(--white);
+  background: var(--sage-dark);
+  border-color: var(--sage-dark);
+}
+
+.btn.primary:hover {
+  background: #35463a;
+}
+
+/* PROFILE PHOTO */
+
+.profile-area {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 330px);
+}
+
+.profile-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 44% 44% 25px 25px;
+  background: var(--paper-dark);
+  border: 7px solid var(--paper);
+  box-shadow: 0 18px 45px rgba(43, 53, 43, .10);
+}
+
+.profile-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-caption {
+  position: absolute;
+  bottom: -18px;
+  right: -20px;
+  padding: 13px 20px;
+  background: var(--sage-dark);
+  color: white;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .5px;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 82px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: 38px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 9px;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 650px;
+  margin-top: 13px;
+  font-size: 15px;
+}
+
+/* ABOUT */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1.35fr .75fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+.about-text p:first-child {
+  margin-top: 0;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fact {
+  padding: 19px;
+  min-height: 115px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.fact:nth-child(2) {
+  transform: translateY(17px);
+}
+
+.fact strong {
+  display: block;
+  color: var(--sage-dark);
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.fact small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.skill-card {
+  grid-column: span 2;
+  padding: 25px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  min-height: 175px;
+  transition: transform .2s ease;
+}
+
+.skill-card:nth-child(2),
+.skill-card:nth-child(5) {
+  transform: translateY(22px);
+}
+
+.skill-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+}
+
+.skill-card:nth-child(2):hover,
+.skill-card:nth-child(5):hover {
+  transform: translateY(17px);
+}
+
+.skill-card h3 {
+  margin: 0 0 17px;
+  font-size: 16px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-flex;
+  padding: 5px 11px;
+  border-radius: 30px;
+  background: #e4e7dc;
+  border: 1px solid #d0d5c9;
+  color: #35463a;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* PROJECTS */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 17px;
+  align-items: start;
+}
+
+.project-card {
+  grid-column: span 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 265px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: var(--paper);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.project-card:nth-child(3n + 2) {
+  transform: translateY(25px);
+}
+
+.project-card:nth-child(3n) {
+  background: #e0e3d9;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(39, 49, 39, .08);
+}
+
+.project-card:nth-child(3n + 2):hover {
+  transform: translateY(18px);
+}
+
+.project-number {
+  color: var(--tomato);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 17px;
+}
+
+.project-card h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+.project-card .skill-tags {
+  margin-top: auto;
+}
+
+.project-link {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 20px;
+  color: var(--sage-dark);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  color: var(--tomato);
+  text-decoration: underline;
+}
+
+.status {
+  margin: 15px 0 24px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* EXPERIENCE */
+
+.experience-list {
+  position: relative;
+  display: grid;
+  gap: 15px;
+}
+
+.experience-card {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 28px;
+  padding: 25px 28px;
+  border-radius: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.experience-card:nth-child(even) {
+  margin-left: 45px;
+  background: #e0e3d9;
+}
+
+.experience-date {
+  color: var(--tomato);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.experience-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.experience-card p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* EDUCATION */
+
+.education-card {
+  max-width: 780px;
+  padding: 35px;
+  border-radius: 28px;
+  background: var(--sage-dark);
+  color: white;
+  transform: rotate(-.5deg);
+}
+
+.education-card h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.education-card p {
+  margin: 0;
+  color: #e3e8df;
+  font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact-box {
+  position: relative;
+  overflow: hidden;
+  padding: 50px;
+  border-radius: 30px;
+  background: #dedfd5;
+  border: 1px solid #c8cbbf;
+}
+
+.contact-box::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -90px;
+  top: -100px;
+  border-radius: 50%;
+  background: rgba(104, 120, 107, .12);
+}
+
+.contact-box h2 {
+  max-width: 650px;
+}
+
+.contact-box p {
+  max-width: 620px;
+  color: var(--muted);
+}
+
+.contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.contact-details a {
+  color: var(--sage-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-details a:hover {
+  color: var(--tomato);
+}
+
+/* FOOTER */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+
+footer a {
+  color: var(--sage-dark);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr .7fr;
+    gap: 30px;
+    padding: 70px 0;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skill-card,
+  .skill-card:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .skill-card:nth-child(2),
+  .skill-card:nth-child(5) {
+    transform: none;
+  }
+
+  .skill-card:nth-child(2):hover,
+  .skill-card:nth-child(5):hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    width: min(100% - 34px, var(--max-width));
+  }
+
+  .nav-inner {
+    padding: 13px 17px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 0;
+    gap: 45px;
+  }
+
+  h1 {
+    font-size: 45px;
+    letter-spacing: -2px;
+  }
+
+  .profile-area {
+    width: 250px;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .about-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fact:nth-child(2) {
+    transform: none;
+  }
+
+  .skills-grid,
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card,
+  .skill-card:nth-child(4),
+  .project-card {
+    grid-column: auto;
+  }
+
+  .skill-card:nth-child(2),
+  .skill-card:nth-child(5),
+  .project-card:nth-child(3n + 2) {
+    transform: none;
+  }
+
+  .project-card:nth-child(3n + 2):hover {
+    transform: translateY(-5px);
+  }
+
+  .experience-card {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .experience-card:nth-child(even) {
+    margin-left: 0;
+  }
+
+  .contact-box {
+    padding: 30px 23px;
+  }
+
+  .education-card {
+    padding: 27px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-<div class="background-art"></div>
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="brand">FIDEL<span>.</span></a>
 
-<!-- NAVIGATION -->
-
-<nav class="navbar">
-  <div class="container nav-inner">
-
-    <a class="brand" href="#home">FC<span>.</span></a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
-      ☰
-    </button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">ABOUT</a></li>
-      <li><a href="#skills">EXPERTISE</a></li>
-      <li><a href="#projects">PROJECTS</a></li>
-      <li><a href="#experience">EXPERIENCE</a></li>
-      <li><a href="#contact" class="nav-contact">LET'S TALK ↗</a></li>
-    </ul>
-
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#github-projects">Repositories</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
 </nav>
 
+<main class="wrap">
 
-<!-- HERO -->
+  <!-- INTRODUCTION -->
 
-<header class="hero" id="home">
-  <div class="container hero-grid">
+  <header class="hero">
 
     <div>
-      <div class="eyebrow">SOFTWARE ENGINEERING · TECHNOLOGY · DATA</div>
+      <div class="eyebrow">
+        Software Engineering Graduate · Nairobi, Kenya
+      </div>
 
       <h1>
-        Building<br>
-        useful things<span>.</span>
+        Building practical technology for
+        <span>real-world problems.</span>
       </h1>
 
       <p class="hero-description">
-        I'm Fidel Castro, a software engineering graduate based in Nairobi, Kenya.
-        I work across software development, automation, data operations and
-        technology-driven problem solving. I enjoy turning ideas into practical,
-        functional solutions.
+        I'm Fidel Castro, a Software Engineering graduate with experience
+        across software development, data, automation, CAD design and
+        customer-focused technology services. I combine analytical thinking
+        with practical technical skills to build useful and reliable solutions.
       </p>
 
-      <div class="hero-buttons">
-        <a class="btn primary" href="#projects">Explore my work ↗</a>
-        <a class="btn" href="mailto:fidelcastro9625@gmail.com">Get in touch</a>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">Explore my work</a>
+        <a class="btn" href="https://github.com/Astrozinger"
+           target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+        <a class="btn" href="mailto:fidelcastro9625@gmail.com">Contact me</a>
       </div>
     </div>
 
-
-    <div class="workspace">
-
-      <div class="workspace-header">
-        <span class="workspace-label">WORKSPACE / 001</span>
-
-        <span class="status">
-          <span class="status-dot"></span>
-          AVAILABLE FOR OPPORTUNITIES
-        </span>
+    <div class="profile-area">
+      <div class="profile-frame">
+        <img
+          src="profile.jpg"
+          alt="Portrait of Fidel Castro"
+          onerror="this.style.display='none'; this.parentElement.classList.add('photo-missing');"
+        >
       </div>
-
-      <h3>Engineering mindset.</h3>
-
-      <p class="workspace-description">
-        A practical approach to technology, development and problem solving.
-      </p>
-
-      <div class="code-window">
-        <div class="code-comment">// Current focus</div>
-        <div><span class="code-key">developer</span> = {</div>
-        <div>&nbsp;&nbsp;name: <span class="code-value">"Fidel Castro"</span>,</div>
-        <div>&nbsp;&nbsp;location: <span class="code-value">"Nairobi, KE"</span>,</div>
-        <div>&nbsp;&nbsp;focus: [</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-value">"Software"</span>,</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-value">"Automation"</span>,</div>
-        <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-value">"Data"</span></div>
-        <div>&nbsp;&nbsp;]</div>
-        <div>}</div>
-      </div>
-
-      <div class="workspace-footer">
-        <span>BUILD / LEARN / IMPROVE</span>
-        <span>NAIROBI, KE</span>
-      </div>
-
+      <div class="photo-caption">Software · Technology · Innovation</div>
     </div>
 
-  </div>
-</header>
+  </header>
 
+  <!-- ABOUT -->
 
-<!-- ABOUT -->
-
-<section class="content-section" id="about">
-  <div class="container">
+  <section id="about">
 
     <div class="section-heading">
-      <span class="section-index">01 / INTRODUCTION</span>
-      <h2>About me.</h2>
-      <p>
-        Technology is most interesting when it solves real problems.
-      </p>
+      <div class="eyebrow">Introduction</div>
+      <h2>About me</h2>
     </div>
 
-    <div class="about-grid">
+    <div class="about-layout">
 
       <div class="about-text">
         <p>
-          I am a Software Engineering graduate with practical experience
-          in customer service, sales, data entry, tutoring and computer-based
-          operations.
+          I am a Software Engineering graduate from the Cooperative
+          University of Kenya, with practical experience spanning
+          technology, customer service, sales, data entry and education support.
         </p>
 
         <p>
-          My technical interests include Python development, web applications,
-          trading-system development, automation and computer-aided design.
-          I enjoy exploring how different technologies can work together
-          to create useful solutions.
+          My technical interests include Python application development,
+          backend systems, API integration, algorithmic trading,
+          automation and data-driven solutions. I also work with CAD
+          and 3D design tools, including AutoCAD and SketchUp.
         </p>
 
         <p>
-          Beyond development, my experience working with people and handling
-          operational tasks has helped me develop communication, adaptability
-          and problem-solving skills.
+          Beyond development, my professional experience has strengthened
+          my communication, problem-solving, customer engagement and
+          ability to work across different environments.
         </p>
       </div>
 
-      <div class="facts">
+      <div class="about-facts">
 
         <div class="fact">
-          <span>Location</span>
-          <strong>Nairobi, Kenya</strong>
+          <strong>Education</strong>
+          <small>Software Engineering Degree</small>
         </div>
 
         <div class="fact">
-          <span>Education</span>
-          <strong>Software Engineering Graduate</strong>
+          <strong>Location</strong>
+          <small>Nairobi, Kenya</small>
         </div>
 
         <div class="fact">
-          <span>Primary interests</span>
-          <strong>Software · Data · Automation</strong>
+          <strong>Interests</strong>
+          <small>Software, Data & Technology</small>
         </div>
 
         <div class="fact">
-          <span>GitHub</span>
-          <strong>
-            <a href="https://github.com/Astrozinger" target="_blank" rel="noopener">
-              @Astrozinger ↗
-            </a>
-          </strong>
+          <strong>GitHub</strong>
+          <small>Astrozinger</small>
         </div>
 
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- SKILLS -->
 
-<!-- SKILLS -->
-
-<section class="content-section" id="skills">
-  <div class="container">
+  <section id="skills">
 
     <div class="section-heading">
-      <span class="section-index">02 / CAPABILITIES</span>
-      <h2>Technical expertise.</h2>
-      <p>
-        A combination of development tools, technical knowledge
-        and practical operational skills.
+      <div class="eyebrow">Capabilities</div>
+      <h2>Technical skills</h2>
+      <p class="section-intro">
+        A combination of software development, technical design,
+        data operations and computer-based tools.
       </p>
     </div>
 
     <div class="skills-grid">
 
       <article class="skill-card">
-        <div class="skill-number">01 / DEVELOPMENT</div>
-        <h3>Programming</h3>
-        <p>Python, Rust, HTML, MQL5 and software development fundamentals.</p>
+        <h3>Software Development</h3>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Rust</span>
+          <span class="tag">HTML</span>
+          <span class="tag">Flask</span>
+          <span class="tag">MQL5</span>
+          <span class="tag">Unity</span>
+        </div>
       </article>
 
       <article class="skill-card">
-        <div class="skill-number">02 / WEB</div>
-        <h3>Web technologies</h3>
-        <p>Flask, API integration, web applications, Git and GitHub.</p>
+        <h3>Development Tools</h3>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">VS Code</span>
+          <span class="tag">MetaTrader 5</span>
+          <span class="tag">API Integration</span>
+        </div>
       </article>
 
       <article class="skill-card">
-        <div class="skill-number">03 / AUTOMATION</div>
-        <h3>Trading systems</h3>
-        <p>MetaTrader 5, algorithmic trading, strategy backtesting and automation.</p>
+        <h3>CAD & Design</h3>
+        <div class="skill-tags">
+          <span class="tag">AutoCAD</span>
+          <span class="tag">SketchUp</span>
+          <span class="tag">CircuitMaker</span>
+        </div>
       </article>
 
       <article class="skill-card">
-        <div class="skill-number">04 / DESIGN</div>
-        <h3>Computer-aided design</h3>
-        <p>AutoCAD, SketchUp and technical design workflows.</p>
+        <h3>Data & Analysis</h3>
+        <div class="skill-tags">
+          <span class="tag">Data Entry</span>
+          <span class="tag">Data Annotation</span>
+          <span class="tag">Atlas Capture</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Backtesting</span>
+        </div>
       </article>
 
       <article class="skill-card">
-        <div class="skill-number">05 / DATA</div>
-        <h3>Data operations</h3>
-        <p>Data entry, data annotation, Atlas Capture, Excel and Word.</p>
+        <h3>Systems & Productivity</h3>
+        <div class="skill-tags">
+          <span class="tag">Windows</span>
+          <span class="tag">Microsoft Word</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Computer Operations</span>
+        </div>
       </article>
 
       <article class="skill-card">
-        <div class="skill-number">06 / TOOLS</div>
-        <h3>Development environment</h3>
-        <p>Windows, VS Code, Git, GitHub and Unity.</p>
+        <h3>Professional Skills</h3>
+        <div class="skill-tags">
+          <span class="tag">Customer Care</span>
+          <span class="tag">Sales Support</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Tutoring</span>
+          <span class="tag">Problem Solving</span>
+        </div>
       </article>
 
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- FEATURED PROJECTS -->
 
-<!-- PROJECTS -->
-
-<section class="content-section" id="projects">
-  <div class="container">
+  <section id="projects">
 
     <div class="section-heading">
-      <span class="section-index">03 / SELECTED WORK</span>
-      <h2>Projects & experiments.</h2>
-      <p>
-        A selection of development work, technical experiments and
-        projects exploring practical applications of technology.
+      <div class="eyebrow">Selected work</div>
+      <h2>Featured projects</h2>
+      <p class="section-intro">
+        A selection of software, automation and technical projects
+        demonstrating practical development and problem-solving.
       </p>
     </div>
 
-    <div class="project-controls">
-      <span class="project-count" id="projectCount">
-        LOADING PROJECTS...
-      </span>
-
-      <a class="project-link"
-         href="https://github.com/Astrozinger"
-         target="_blank"
-         rel="noopener">
-        VIEW GITHUB PROFILE ↗
-      </a>
-    </div>
-
-    <div class="project-grid" id="featuredProjects">
+    <div class="project-grid">
 
       <article class="project-card">
-        <div class="project-top">
-          <span class="project-type">AUTOMATION / PYTHON</span>
-          <span class="project-symbol">⌘</span>
-        </div>
+        <div class="project-number">PROJECT 01</div>
         <h3>AURUM_XAUUSD</h3>
         <p>
-          A Python-based gold trading system integrating with MetaTrader 5,
-          with bar-by-bar strategy backtesting.
+          A Python-based gold trading system integrating MetaTrader 5,
+          Smart Money Concepts and bar-by-bar strategy backtesting.
         </p>
-        <div class="project-meta">
+        <div class="skill-tags">
           <span class="tag">Python</span>
-          <span class="tag">MetaTrader 5</span>
+          <span class="tag">MT5</span>
           <span class="tag">Backtesting</span>
         </div>
-        <a class="project-link" href="https://github.com/Astrozinger">
-          EXPLORE PROJECT ↗
-        </a>
+        <a class="project-link"
+           href="https://github.com/Astrozinger/AURUM_XAUUSD"
+           target="_blank" rel="noopener noreferrer">Explore project ↗</a>
       </article>
 
       <article class="project-card">
-        <div class="project-top">
-          <span class="project-type">SOFTWARE / PYTHON</span>
-          <span class="project-symbol">◈</span>
-        </div>
+        <div class="project-number">PROJECT 02</div>
         <h3>AEGIS_TRADE</h3>
         <p>
-          A modular Python trading system designed around interchangeable
-          components and performance reporting.
+          A modular algorithmic trading system designed around
+          swappable components, integration and performance reporting.
         </p>
-        <div class="project-meta">
+        <div class="skill-tags">
           <span class="tag">Python</span>
-          <span class="tag">Modular systems</span>
           <span class="tag">MT5</span>
+          <span class="tag">Modular design</span>
         </div>
-        <a class="project-link" href="https://github.com/Astrozinger">
-          EXPLORE PROJECT ↗
-        </a>
+        <a class="project-link"
+           href="https://github.com/Astrozinger/AEGIS_TRADE"
+           target="_blank" rel="noopener noreferrer">Explore project ↗</a>
       </article>
 
       <article class="project-card">
-        <div class="project-top">
-          <span class="project-type">ALGORITHMIC SYSTEMS</span>
-          <span class="project-symbol">⌁</span>
-        </div>
+        <div class="project-number">PROJECT 03</div>
         <h3>Regime-Filtered Trend Bot</h3>
         <p>
-          A Python system exploring market-regime detection and
-          strategy filtering through multiple modules.
+          A multi-file Python trading system that identifies market
+          regimes and filters strategies according to market conditions.
         </p>
-        <div class="project-meta">
+        <div class="skill-tags">
           <span class="tag">Python</span>
-          <span class="tag">Market analysis</span>
+          <span class="tag">Market Analysis</span>
         </div>
-        <a class="project-link" href="https://github.com/Astrozinger">
-          EXPLORE PROJECT ↗
-        </a>
+        <a class="project-link"
+           href="https://github.com/Astrozinger"
+           target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
       </article>
 
       <article class="project-card">
-        <div class="project-top">
-          <span class="project-type">WEB DEVELOPMENT</span>
-          <span class="project-symbol">⌘</span>
-        </div>
+        <div class="project-number">PROJECT 04</div>
         <h3>Trading Website</h3>
         <p>
           A Flask API and web application with a signal engine
-          supporting multiple strategies and currency pairs.
+          supporting multiple trading strategies and currency pairs.
         </p>
-        <div class="project-meta">
+        <div class="skill-tags">
           <span class="tag">Flask</span>
           <span class="tag">Python</span>
-          <span class="tag">API</span>
+          <span class="tag">REST API</span>
         </div>
-        <a class="project-link" href="https://github.com/Astrozinger">
-          EXPLORE PROJECT ↗
-        </a>
+        <a class="project-link"
+           href="https://github.com/Astrozinger"
+           target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
       </article>
 
       <article class="project-card">
-        <div class="project-top">
-          <span class="project-type">ELECTRONICS / DESIGN</span>
-          <span class="project-symbol">⌗</span>
+        <div class="project-number">PROJECT 05</div>
+        <h3>School Attendance</h3>
+        <p>
+          A software development project. Visit the repository
+          to explore its implementation, files and documentation.
+        </p>
+        <div class="skill-tags">
+          <span class="tag">Software Development</span>
+          <span class="tag">GitHub</span>
         </div>
+        <a class="project-link"
+           href="https://github.com/Astrozinger/School-Attendance"
+           target="_blank" rel="noopener noreferrer">Explore project ↗</a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-number">PROJECT 06</div>
         <h3>Digital Access-Control Circuit</h3>
         <p>
-          A two-digit electronic code-lock project with a
-          three-attempt lockout mechanism.
+          A two-digit electronic access-control circuit with
+          a three-attempt lockout mechanism, developed using CircuitMaker.
         </p>
-        <div class="project-meta">
+        <div class="skill-tags">
           <span class="tag">CircuitMaker</span>
-          <span class="tag">Digital logic</span>
+          <span class="tag">Digital Logic</span>
         </div>
-        <a class="project-link" href="https://github.com/Astrozinger">
-          EXPLORE PROJECT ↗
-        </a>
+        <a class="project-link"
+           href="https://github.com/Astrozinger"
+           target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
       </article>
 
     </div>
+  </section>
 
-    <div style="margin-top: 45px;">
-      <div class="section-heading" style="margin-bottom: 22px;">
-        <span class="section-index">GITHUB / REPOSITORY INDEX</span>
-        <h2 style="font-size: 27px;">More from GitHub.</h2>
-        <p>
-          Public repositories are fetched directly from GitHub.
-          The list updates when your repositories are updated.
-        </p>
-      </div>
+  <!-- AUTOMATIC GITHUB PROJECTS -->
 
-      <div class="project-grid" id="githubProjects">
-        <div class="loading-message">Connecting to GitHub...</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- EXPERIENCE -->
-
-<section class="content-section" id="experience">
-  <div class="container">
+  <section id="github-projects">
 
     <div class="section-heading">
-      <span class="section-index">04 / PROFESSIONAL JOURNEY</span>
-      <h2>Experience.</h2>
-      <p>
-        Professional experience across technology, customer operations,
-        education and public service.
+      <div class="eyebrow">More of my work</div>
+      <h2>GitHub repositories</h2>
+      <p class="section-intro">
+        Additional projects retrieved directly from my public GitHub account.
+        This section updates automatically when new repositories are published.
+      </p>
+    </div>
+
+    <div id="github-status" class="status">
+      Loading repositories...
+    </div>
+
+    <div id="github-grid" class="project-grid"></div>
+
+    <div style="margin-top:35px">
+      <a class="btn"
+         href="https://github.com/Astrozinger?tab=repositories"
+         target="_blank" rel="noopener noreferrer">
+        View all GitHub repositories ↗
+      </a>
+    </div>
+
+  </section>
+
+  <!-- EXPERIENCE -->
+
+  <section id="experience">
+
+    <div class="section-heading">
+      <div class="eyebrow">Professional background</div>
+      <h2>Experience</h2>
+      <p class="section-intro">
+        Experience across technology, customer engagement,
+        sales, data operations and education.
       </p>
     </div>
 
     <div class="experience-list">
 
-      <article class="experience-item">
-        <div class="experience-date">JUNE 2026 — DECEMBER 2026</div>
-        <h3>Voter Registration Clerk</h3>
-        <div class="experience-company">IEBC · VRC</div>
-        <p>
-          Supported voter registration activities and carried out
-          assigned registration-related tasks.
-        </p>
+      <article class="experience-card">
+        <div class="experience-date">June 2026 – December 2026</div>
+        <div>
+          <h3>IEBC | Voter Registration Clerk</h3>
+          <p>
+            Supported voter registration activities and completed
+            assigned registration-related tasks.
+          </p>
+        </div>
       </article>
 
-      <article class="experience-item">
-        <div class="experience-date">JANUARY 2026 — APRIL 2026</div>
-        <h3>Computer-Based Services</h3>
-        <div class="experience-company">Cyber Cafe</div>
-        <p>
-          Provided computer-based services using Windows,
-          office applications and everyday digital tools.
-        </p>
+      <article class="experience-card">
+        <div class="experience-date">January 2026 – April 2026</div>
+        <div>
+          <h3>Cyber Cafe | Computer-Based Services</h3>
+          <p>
+            Provided computer-based services using Windows and
+            everyday office applications, assisting with common
+            computer operations and software tasks.
+          </p>
+        </div>
       </article>
 
-      <article class="experience-item">
-        <div class="experience-date">2023 — 2026</div>
-        <h3>Brand Ambassador · Sales · Customer Care · Data Entry</h3>
-        <div class="experience-company">Safaricom</div>
-        <p>
-          Worked across customer support, sales activities,
-          brand representation and data-entry operations.
-        </p>
+      <article class="experience-card">
+        <div class="experience-date">2023 – 2026</div>
+        <div>
+          <h3>Safaricom | Brand Ambassador, Sales & Customer Care</h3>
+          <p>
+            Delivered customer care, sales support, brand
+            representation and data entry services.
+          </p>
+        </div>
       </article>
 
-      <article class="experience-item">
-        <div class="experience-date">JANUARY 2026</div>
-        <h3>Online Tutor · Volunteer</h3>
-        <div class="experience-company">UNICEF</div>
-        <p>
-          Supported online learning and learner engagement
-          through volunteer tutoring.
-        </p>
+      <article class="experience-card">
+        <div class="experience-date">January 2026</div>
+        <div>
+          <h3>UNICEF | Online Tutor (Volunteer)</h3>
+          <p>
+            Provided online tutoring support on a voluntary basis.
+          </p>
+        </div>
       </article>
 
-      <article class="experience-item">
-        <div class="experience-date">2023 — 2025</div>
-        <h3>Tutor</h3>
-        <div class="experience-company">Megaminds</div>
-        <p>
-          Provided tutoring and learner support.
-        </p>
+      <article class="experience-card">
+        <div class="experience-date">2023 – 2025</div>
+        <div>
+          <h3>Megaminds | Tutor</h3>
+          <p>
+            Supported learners through tutoring and educational guidance.
+          </p>
+        </div>
       </article>
 
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- EDUCATION -->
 
-<!-- EDUCATION -->
-
-<section class="content-section" id="education">
-  <div class="container">
+  <section id="education">
 
     <div class="section-heading">
-      <span class="section-index">05 / EDUCATION</span>
-      <h2>Academic background.</h2>
+      <div class="eyebrow">Academic background</div>
+      <h2>Education</h2>
     </div>
 
     <div class="education-card">
-      <div class="date">2023 — 2026</div>
       <h3>Bachelor's Degree in Software Engineering</h3>
-      <p>Co-operative University of Kenya</p>
-      <p style="margin-top: 12px;">
-        Graduated 2026.
+      <p>
+        Cooperative University of Kenya · 2023–2026 · Graduated 2026
       </p>
     </div>
 
-  </div>
-</section>
+  </section>
 
+  <!-- CONTACT -->
 
-<!-- CONTACT -->
+  <section id="contact">
 
-<section class="content-section" id="contact">
-  <div class="container">
+    <div class="contact-box">
 
-    <div class="contact-panel">
+      <div class="eyebrow">Let's connect</div>
 
-      <div>
-        <span class="section-index">06 / CONTACT</span>
+      <h2>Have a project or opportunity in mind?</h2>
 
-        <h2>Let's build something useful.</h2>
+      <p>
+        I'm open to professional opportunities, software development
+        projects, technical collaborations and conversations about
+        technology and innovation.
+      </p>
 
-        <p>
-          Interested in working together, discussing a technical project
-          or exploring an opportunity? Feel free to reach out.
-        </p>
+      <div class="buttons">
+        <a class="btn primary"
+           href="mailto:fidelcastro9625@gmail.com">
+          Send me an email
+        </a>
 
-        <div style="margin-top: 25px;">
-          <a class="btn primary" href="mailto:fidelcastro9625@gmail.com">
-            Send an email ↗
-          </a>
-        </div>
+        <a class="btn"
+           href="https://github.com/Astrozinger"
+           target="_blank" rel="noopener noreferrer">
+          GitHub profile ↗
+        </a>
       </div>
 
       <div class="contact-details">
+        <a href="mailto:fidelcastro9625@gmail.com">
+          fidelcastro9625@gmail.com
+        </a>
 
-        <div class="contact-row">
-          <span>EMAIL</span>
-          <a href="mailto:fidelcastro9625@gmail.com">
-            fidelcastro9625@gmail.com
-          </a>
-        </div>
+        <a href="tel:+254746461413">
+          +254 746 461 413
+        </a>
 
-        <div class="contact-row">
-          <span>PHONE</span>
-          <a href="tel:+254746461413">
-            +254 746 461 413
-          </a>
-        </div>
-
-        <div class="contact-row">
-          <span>GITHUB</span>
-          <a href="https://github.com/Astrozinger" target="_blank" rel="noopener">
-            github.com/Astrozinger ↗
-          </a>
-        </div>
-
-        <div class="contact-row">
-          <span>LOCATION</span>
-          <strong>Nairobi, Kenya</strong>
-        </div>
-
+        <a href="https://github.com/Astrozinger"
+           target="_blank" rel="noopener noreferrer">
+          github.com/Astrozinger
+        </a>
       </div>
 
     </div>
+  </section>
 
-  </div>
-</section>
+  <footer>
+    <span>© 2026 Fidel Castro. All rights reserved.</span>
+    <a href="https://github.com/Astrozinger"
+       target="_blank" rel="noopener noreferrer">
+      Built with purpose · GitHub ↗
+    </a>
+  </footer>
 
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="container footer-inner">
-    <span>© 2026 FIDEL CASTRO</span>
-    <span>DESIGNED WITH PURPOSE · BUILT FOR THE WEB</span>
-    <a href="#home">BACK TO TOP ↑</a>
-  </div>
-</footer>
-
+</main>
 
 <script>
-  // MOBILE NAVIGATION
+async function loadGitHubProjects() {
+  const grid = document.getElementById("github-grid");
+  const status = document.getElementById("github-status");
 
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
+  try {
+    const response = await fetch(
+      "https://api.github.com/users/Astrozinger/repos?per_page=100&sort=updated&type=owner"
+    );
 
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.textContent = isOpen ? "×" : "☰";
-  });
-
-  document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.textContent = "☰";
-    });
-  });
-
-
-  // PRIVATE PROJECT METADATA
-  //
-  // These are manually entered project descriptions.
-  // The website does not access private source code.
-  // Add your actual private project names and descriptions here.
-
-  const privateProjects = [
-    /*
-    {
-      name: "Your Private Project",
-      description: "A short description of what the project does.",
-      language: "Python"
-    }
-    */
-  ];
-
-
-  // FEATURED PROJECT REPOSITORY NAMES
-  //
-  // If the actual repository names match these entries,
-  // the automatic list will avoid displaying them twice.
-
-  const featuredRepositoryNames = [
-    "aurum_xauusd",
-    "aegis_trade",
-    "regime-filtered-trend-bot",
-    "trading-website",
-    "digital-access-control-circuit"
-  ];
-
-
-  // CREATE A GITHUB PROJECT CARD
-
-  function createProjectCard(repo) {
-    const card = document.createElement("article");
-    card.className = "project-card";
-
-    const top = document.createElement("div");
-    top.className = "project-top";
-
-    const type = document.createElement("span");
-    type.className = "project-type";
-    type.textContent = "GITHUB REPOSITORY";
-
-    const symbol = document.createElement("span");
-    symbol.className = "project-symbol";
-    symbol.textContent = "⌘";
-
-    top.append(type, symbol);
-
-    const title = document.createElement("h3");
-    title.textContent = repo.name;
-
-    const description = document.createElement("p");
-    description.textContent =
-      repo.description || "No description provided for this repository.";
-
-    const meta = document.createElement("div");
-    meta.className = "project-meta";
-
-    if (repo.language) {
-      const language = document.createElement("span");
-      language.className = "tag";
-      language.textContent = repo.language;
-      meta.appendChild(language);
+    if (!response.ok) {
+      throw new Error("GitHub API error: " + response.status);
     }
 
-    const visibility = document.createElement("span");
-    visibility.className = "tag";
+    const repositories = await response.json();
 
-    if (repo.private) {
-      visibility.classList.add("private-label");
-      visibility.textContent = "PRIVATE PROJECT";
-    } else {
-      visibility.textContent = "PUBLIC";
+    // These projects already have their own featured cards above.
+    const featured = [
+      "aurum_xauusd",
+      "aegis_trade",
+      "school-attendance"
+    ];
+
+    const projects = repositories.filter(repo =>
+      !repo.fork &&
+      !repo.archived &&
+      repo.name.toLowerCase() !== "fidelcastro_git_portfolio" &&
+      !featured.includes(repo.name.toLowerCase())
+    );
+
+    projects.sort((a, b) =>
+      new Date(b.updated_at) - new Date(a.updated_at)
+    );
+
+    grid.replaceChildren();
+
+    if (!projects.length) {
+      status.textContent = "No additional public repositories found.";
+      return;
     }
 
-    meta.appendChild(visibility);
+    projects.forEach((repo, index) => {
+      const card = document.createElement("article");
+      card.className = "project-card";
 
-    const link = document.createElement("a");
-    link.className = "project-link";
+      const number = document.createElement("div");
+      number.className = "project-number";
+      number.textContent = "REPOSITORY " +
+        String(index + 1).padStart(2, "0");
 
-    if (repo.private) {
-      link.textContent = "SOURCE NOT PUBLICLY AVAILABLE";
-      link.href = "#";
-      link.addEventListener("click", event => event.preventDefault());
-    } else {
-      link.textContent = "VIEW REPOSITORY ↗";
+      const title = document.createElement("h3");
+      title.textContent = repo.name;
+
+      const description = document.createElement("p");
+      description.textContent =
+        repo.description || "Explore this repository on GitHub.";
+
+      const tags = document.createElement("div");
+      tags.className = "skill-tags";
+
+      if (repo.language) {
+        const language = document.createElement("span");
+        language.className = "tag";
+        language.textContent = repo.language;
+        tags.appendChild(language);
+      }
+
+      const updated = document.createElement("span");
+      updated.className = "tag";
+      updated.textContent = "Updated " +
+        new Date(repo.updated_at).toLocaleDateString();
+      tags.appendChild(updated);
+
+      const link = document.createElement("a");
+      link.className = "project-link";
       link.href = repo.html_url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-    }
+      link.textContent = "Explore repository ↗";
 
-    card.append(top, title, description, meta, link);
+      card.append(number, title, description, tags, link);
+      grid.appendChild(card);
+    });
 
-    return card;
+    status.textContent =
+      projects.length + " additional public repositories.";
+
+  } catch (error) {
+    console.error("GitHub loading error:", error);
+    status.textContent =
+      "Unable to retrieve repositories at the moment. Visit my GitHub profile to explore all projects.";
   }
+}
 
-
-  // LOAD PUBLIC GITHUB REPOSITORIES
-
-  async function loadGitHubProjects() {
-    const container = document.getElementById("githubProjects");
-    const counter = document.getElementById("projectCount");
-
-    try {
-      const response = await fetch(
-        "https://api.github.com/users/Astrozinger/repos?per_page=100&sort=updated&type=owner",
-        {
-          headers: {
-            "Accept": "application/vnd.github+json"
-          }
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("GitHub returned HTTP " + response.status);
-      }
-
-      const repositories = await response.json();
-
-      const portfolioExcluded = [
-        "fidelcastro_git_portfolio",
-        "astrozinger.github.io"
-      ];
-
-      const publicProjects = repositories.filter(repo => {
-        const name = repo.name.toLowerCase();
-
-        return (
-          !repo.fork &&
-          !repo.archived &&
-          !repo.private &&
-          !portfolioExcluded.includes(name) &&
-          !featuredRepositoryNames.includes(name)
-        );
-      });
-
-      // Merge manually entered private project descriptions.
-      // GitHub's public API cannot retrieve private repositories.
-
-      const allProjects = [
-        ...publicProjects,
-        ...privateProjects.map(project => ({
-          ...project,
-          private: true
-        }))
-      ];
-
-      container.replaceChildren();
-
-      if (allProjects.length === 0) {
-        container.innerHTML =
-          '<div class="loading-message">No additional repositories to display yet.</div>';
-      } else {
-        allProjects.forEach(repo => {
-          container.appendChild(createProjectCard(repo));
-        });
-      }
-
-      counter.textContent =
-        String(allProjects.length) + " ADDITIONAL PROJECTS";
-
-    } catch (error) {
-      console.error("GitHub repository loading failed:", error);
-
-      container.innerHTML = `
-        <div class="loading-message">
-          Unable to load repositories at the moment.
-          <a href="https://github.com/Astrozinger"
-             target="_blank"
-             rel="noopener"
-             style="color:#bd4c42;">
-             View them directly on GitHub ↗
-          </a>
-        </div>
-      `;
-
-      counter.textContent = "GITHUB PROFILE";
-    }
-  }
-
-  loadGitHubProjects();
+loadGitHubProjects();
 </script>
 
 </body>
